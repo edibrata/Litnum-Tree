@@ -2,5 +2,7 @@
   "name": "Enam Topik Konsep Literasi dan Numerasi",
   "description": "Bahan Pendalaman Kelompok dan Penyusunan Mind Map - Fasilitator Edi Brata (087773949015). Direktori 6 topik, 57 video YouTube resmi, dan dokumen bahan bacaan.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

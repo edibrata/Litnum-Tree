@@ -2,6 +2,7 @@ import { VideoItem, TopicProgress } from '../types.ts';
 
 const STORAGE_PREFIX = 'literasi_numerasi_progress_topic_';
 const WATCH_TIME_PREFIX = 'literasi_numerasi_watch_seconds_';
+const PLAYHEAD_PREFIX = 'literasi_numerasi_playhead_seconds_';
 const YT_OPEN_TIMESTAMP_PREFIX = 'literasi_numerasi_yt_open_';
 const FACILITATOR_AUTH_KEY = 'literasi_numerasi_is_facilitator';
 
@@ -44,15 +45,33 @@ export function resetTopicProgress(topicNumber: number, itemIds?: string[]): Top
   };
   localStorage.setItem(key, JSON.stringify(empty));
 
-  // Bersihkan juga riwayat waktu tonton dan timestamp buka luar
+  // Bersihkan juga riwayat waktu tonton, playhead, dan timestamp buka luar
   if (itemIds && itemIds.length > 0) {
     itemIds.forEach((id) => {
       localStorage.removeItem(`${WATCH_TIME_PREFIX}${id}`);
+      localStorage.removeItem(`${PLAYHEAD_PREFIX}${id}`);
       localStorage.removeItem(`${YT_OPEN_TIMESTAMP_PREFIX}${id}`);
     });
   }
 
   return empty;
+}
+
+// Catat posisi playhead terakhir (detik berjalan)
+export function getLastPlayheadSeconds(itemId: string): number {
+  const raw = localStorage.getItem(`${PLAYHEAD_PREFIX}${itemId}`);
+  if (!raw) return 0;
+  const val = parseFloat(raw);
+  return isNaN(val) ? 0 : Math.max(0, Math.floor(val));
+}
+
+export function saveLastPlayheadSeconds(itemId: string, seconds: number): void {
+  if (seconds < 0) return;
+  localStorage.setItem(`${PLAYHEAD_PREFIX}${itemId}`, Math.floor(seconds).toString());
+}
+
+export function clearLastPlayheadSeconds(itemId: string): void {
+  localStorage.removeItem(`${PLAYHEAD_PREFIX}${itemId}`);
 }
 
 // Cek apakah mode fasilitator aktif
