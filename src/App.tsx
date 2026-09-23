@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { ShieldCheck, ArrowLeft, RotateCcw, Check } from 'lucide-react';
 import { CURRICULUM_TOPICS } from './data/curriculumData.ts';
 import { Topic, VideoItem, TopicProgress } from './types.ts';
@@ -74,35 +74,37 @@ export default function App() {
     window.open(item.youtubeUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const handleToggleCompleteItem = (item: VideoItem) => {
-    if (!selectedTopic) return;
-    const isDone = currentProgress.completedItemIds.includes(item.id);
-    const newCompleted = isDone
-      ? currentProgress.completedItemIds.filter((id) => id !== item.id)
-      : [...currentProgress.completedItemIds, item.id];
+  const handleToggleCompleteItem = useCallback((item: VideoItem) => {
+    setCurrentProgress((prev) => {
+      const isDone = prev.completedItemIds.includes(item.id);
+      const newCompleted = isDone
+        ? prev.completedItemIds.filter((id) => id !== item.id)
+        : [...prev.completedItemIds, item.id];
 
-    const updated: TopicProgress = {
-      ...currentProgress,
-      completedItemIds: newCompleted,
-    };
-    saveTopicProgress(updated);
-    setCurrentProgress(updated);
-  };
+      const updated: TopicProgress = {
+        ...prev,
+        completedItemIds: newCompleted,
+      };
+      saveTopicProgress(updated);
+      return updated;
+    });
+  }, []);
 
-  const handleToggleCompleteFromModal = (itemId: string) => {
-    if (!selectedTopic) return;
-    const isDone = currentProgress.completedItemIds.includes(itemId);
-    const newCompleted = isDone
-      ? currentProgress.completedItemIds.filter((id) => id !== itemId)
-      : [...currentProgress.completedItemIds, itemId];
+  const handleToggleCompleteFromModal = useCallback((itemId: string) => {
+    setCurrentProgress((prev) => {
+      const isDone = prev.completedItemIds.includes(itemId);
+      const newCompleted = isDone
+        ? prev.completedItemIds.filter((id) => id !== itemId)
+        : [...prev.completedItemIds, itemId];
 
-    const updated: TopicProgress = {
-      ...currentProgress,
-      completedItemIds: newCompleted,
-    };
-    saveTopicProgress(updated);
-    setCurrentProgress(updated);
-  };
+      const updated: TopicProgress = {
+        ...prev,
+        completedItemIds: newCompleted,
+      };
+      saveTopicProgress(updated);
+      return updated;
+    });
+  }, []);
 
   const handleResetProgress = () => {
     if (!selectedTopic) return;
