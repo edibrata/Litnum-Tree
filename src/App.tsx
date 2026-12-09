@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ShieldCheck, ArrowLeft, RotateCcw, Check } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, RotateCcw, Check, TreeDeciduous } from 'lucide-react';
 import { CURRICULUM_TOPICS } from './data/curriculumData.ts';
 import { Topic, VideoItem, TopicProgress } from './types.ts';
 import { HomeGroupSelector } from './components/HomeGroupSelector.tsx';
@@ -42,7 +42,7 @@ export default function App() {
           setSelectedTopic(found);
           setCurrentProgress(getTopicProgress(found.number));
         }
-      } else if (!hash) {
+      } else if (!hash || hash === 'jalur-literasi' || hash === 'jalur-numerasi' || hash === 'tahap-mind-map') {
         setSelectedTopic(null);
       }
     };
@@ -63,6 +63,18 @@ export default function App() {
     setSelectedTopic(null);
     window.location.hash = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleJumpSection = (sectionId: string) => {
+    if (selectedTopic) {
+      setSelectedTopic(null);
+      window.location.hash = '';
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const handlePlayInPage = (item: VideoItem) => {
@@ -127,122 +139,157 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans antialiased">
-      {/* Top Bar Bersih & Minimalis */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-6 py-2.5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            {/* Logo Kotak LN: Klik untuk ke Home */}
-            <button
-              type="button"
-              id="brand-home-btn"
-              onClick={handleBackToHome}
-              className="w-7 h-7 rounded-lg bg-teal-600 text-white font-black flex items-center justify-center text-xs cursor-pointer shadow-2xs hover:bg-teal-700 transition"
-              title="Ke Halaman Utama"
-            >
-              LN
-            </button>
+    <div className="min-h-screen bg-workshop-grid text-stone-900 flex flex-col font-sans antialiased">
+      {/* Top Bar: 3 Zona Bersih & Satu Baris */}
+      <header className="sticky top-0 z-30 bg-[#F8F7F4]/95 backdrop-blur-sm border-b border-stone-200/90 px-4 sm:px-6 lg:px-8 py-3">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 sm:gap-8">
+          {/* Zona 1: Brand Wordmark Satu Baris */}
+          <button
+            type="button"
+            id="brand-home-btn"
+            onClick={handleBackToHome}
+            className="inline-flex items-center gap-2 text-left font-display text-base sm:text-lg font-extrabold tracking-tight text-stone-900 hover:text-teal-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            title="Ke Peta Utama"
+          >
+            <TreeDeciduous className="w-5 h-5 text-teal-700 shrink-0" aria-hidden="true" />
+            <span>Litnum Tree</span>
+          </button>
 
-            <div className="leading-tight">
-              {/* Judul: Klik untuk ke Home */}
-              <button
-                type="button"
-                id="header-title-btn"
-                onClick={handleBackToHome}
-                className="text-left text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight hover:text-teal-700 cursor-pointer transition block"
-              >
-                KONSEP LITERASI DAN NUMERASI
-              </button>
-
-              {/* Sub-baris: Edi Brata (Tombol Akses Fasilitator) + Nomor Telepon */}
-              <div className="text-[10px] text-slate-500 flex items-center gap-1.5 pt-0.5">
+          {/* Zona 2: Tautan Navigasi Ringkas Satu Baris */}
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600"
+          >
+            {selectedTopic ? (
+              <>
                 <button
                   type="button"
-                  id="facilitator-trigger-btn"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setShowFacilitatorModal(true);
-                  }}
-                  className="font-semibold text-slate-800 hover:text-teal-700 hover:underline cursor-pointer transition-colors duration-150 inline-flex items-center gap-0.5 group active:scale-95"
-                  title="Akses Fasilitator"
+                  onClick={handleBackToHome}
+                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span className="group-hover:text-teal-700">Edi Brata</span>
+                  Peta 6 Topik
                 </button>
-                <span className="text-slate-400 font-mono">(087773949015)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {/* Badge Mode Fasilitator */}
-            {isFacilitator && (
-              <button
-                type="button"
-                id="facilitator-status-badge-btn"
-                onClick={() => setShowFacilitatorModal(true)}
-                className="px-2.5 py-1 rounded-lg text-xs font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 flex items-center gap-1 cursor-pointer transition"
-                title="Kelola Mode Fasilitator"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
-                <span className="hidden sm:inline">Mode Fasil Aktif</span>
-              </button>
-            )}
-
-            {/* Kontrol saat Topik Aktif: Ikon Reset & Tombol Kembali Berdampingan */}
-            {selectedTopic && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('daftar-materi-topik')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Alur Video
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('panduan-plano-topik')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Panduan Plano
+                </button>
+              </>
+            ) : (
               <>
-                {/* Ikon Tombol Reset */}
+                <button
+                  type="button"
+                  onClick={() => handleJumpSection('jalur-literasi')}
+                  className="hover:text-blue-700 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Jalur Literasi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJumpSection('jalur-numerasi')}
+                  className="hover:text-teal-700 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Jalur Numerasi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJumpSection('tahap-mind-map')}
+                  className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Tahap Mind Map
+                </button>
+              </>
+            )}
+          </nav>
+
+          {/* Zona 3: Aksi Utama */}
+          <div className="flex items-center gap-2 shrink-0">
+            {selectedTopic ? (
+              <>
+                {isFacilitator && (
+                  <button
+                    type="button"
+                    id="facilitator-status-badge-btn"
+                    onClick={() => setShowFacilitatorModal(true)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300/80 inline-flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap shrink-0"
+                    title="Kelola Mode Fasilitator"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                    <span className="hidden sm:inline">Mode Fasil</span>
+                  </button>
+                )}
+
                 <div className="relative group">
                   <button
                     type="button"
                     id="header-btn-reset"
                     onClick={handleResetProgress}
-                    className={`p-1.5 rounded-lg border transition cursor-pointer flex items-center justify-center ${
+                    className={`min-h-[38px] min-w-[38px] p-2 rounded-lg border transition cursor-pointer flex items-center justify-center ${
                       resetFeedback
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-600'
-                        : 'bg-white border-slate-200 text-slate-500 hover:text-red-600 hover:border-red-200 hover:bg-red-50'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                        : 'bg-white border-stone-200 text-stone-600 hover:text-red-700 hover:border-red-200 hover:bg-red-50'
                     }`}
                     aria-label="Reset progres kelompok ini"
+                    title={resetFeedback ? 'Progres direset!' : 'Reset progres kelompok ini'}
                   >
                     {resetFeedback ? (
-                      <Check className="w-4 h-4 text-emerald-600 animate-scale-in" />
+                      <Check className="w-4 h-4 text-emerald-700" />
                     ) : (
                       <RotateCcw className="w-4 h-4 transition-transform active:-rotate-90" />
                     )}
                   </button>
-
-                  <div className="absolute right-0 top-full mt-2 hidden group-hover:block z-50 px-2.5 py-1 bg-slate-900 text-white text-[11px] font-medium rounded-md shadow-xl pointer-events-none whitespace-nowrap">
-                    {resetFeedback ? 'Progres direset!' : 'Reset progres kelompok ini'}
-                    <div className="absolute bottom-full right-2.5 border-4 border-transparent border-b-slate-900" />
-                  </div>
                 </div>
 
-                {/* Tombol Kembali */}
-                <div className="relative group">
-                  <button
-                    type="button"
-                    id="header-back-to-home-btn"
-                    onClick={handleBackToHome}
-                    className="px-2.5 py-1 rounded-lg text-xs font-bold text-teal-700 hover:bg-teal-50 border border-teal-200 transition cursor-pointer flex items-center gap-1 active:scale-95 shadow-2xs"
-                    aria-label="Kembali ke Daftar Kelompok"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5 text-teal-700" />
-                    <span>Kembali</span>
-                  </button>
-                  <div className="absolute right-0 top-full mt-2 hidden group-hover:block z-50 px-2.5 py-1 bg-slate-900 text-white text-[11px] font-medium rounded-md shadow-xl pointer-events-none whitespace-nowrap">
-                    Kembali ke Daftar Kelompok
-                    <div className="absolute bottom-full right-4 border-4 border-transparent border-b-slate-900" />
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  id="header-back-to-home-btn"
+                  onClick={handleBackToHome}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  aria-label="Kembali ke Peta Topik"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Kembali</span>
+                </button>
               </>
+            ) : (
+              <button
+                type="button"
+                id="facilitator-trigger-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setShowFacilitatorModal(true);
+                }}
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                  isFacilitator
+                    ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
+                    : 'bg-white text-stone-800 border border-stone-300 hover:border-stone-400 hover:bg-stone-100'
+                }`}
+                title="Akses Mode Fasilitator"
+              >
+                <ShieldCheck className={`w-3.5 h-3.5 ${isFacilitator ? 'text-amber-700' : 'text-teal-700'}`} />
+                <span>{isFacilitator ? 'Mode Fasil Aktif' : 'Akses Fasilitator'}</span>
+              </button>
             )}
           </div>
         </div>
       </header>
 
-      {/* Main View */}
-      <main className="flex-1 pb-12">
+      {/* Main Content */}
+      <main className="flex-1 pb-16">
         {selectedTopic ? (
           <TopicDetailView
             topic={selectedTopic}
@@ -259,6 +306,14 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Footer Ringkas */}
+      <footer className="border-t border-stone-200/80 bg-[#F8F7F4] py-6 px-4 sm:px-6 lg:px-8 print:hidden">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+          <span>Bahan Pendalaman Kelompok &amp; Penyusunan Mind Map Kertas Plano</span>
+          <span className="font-mono tabular-nums">Fasilitator: Edi Brata · 087773949015</span>
+        </div>
+      </footer>
 
       {/* Video Player Modal */}
       {activeModalItem && selectedTopic && (

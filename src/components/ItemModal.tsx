@@ -413,36 +413,40 @@ export const ItemModal: React.FC<ItemModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-200 overflow-hidden my-auto transition-all"
+        className="w-full max-w-xl bg-white rounded-2xl p-4 sm:p-5 shadow-2xl border border-stone-200 overflow-hidden my-auto transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Modal (Tersembunyi jika sedang Faux Landscape agar fokus penuh) */}
         {!isFauxLandscape && (
-          <div className="flex items-start justify-between gap-3 pb-2.5 border-b border-slate-100">
-            <div>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+          <div className="flex items-start justify-between gap-3 pb-3 border-b border-stone-100">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap text-xs text-stone-500">
+                <span className="font-semibold text-teal-700">
                   Kelompok {topic.number}
                 </span>
-                <span className="text-[10px] font-semibold text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
-                  Durasi: {item.duration}
+                <span aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums">
+                  {item.duration}
                 </span>
                 {isFacilitator && (
-                  <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-amber-600" />
-                    <span>Akses Bebas Fasil</span>
-                  </span>
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-semibold text-amber-800 inline-flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+                      <span>Akses Fasil</span>
+                    </span>
+                  </>
                 )}
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 mt-1 leading-snug">
-                #{item.itemNumber}. {item.title}
+              <h3 className="font-display text-sm sm:text-base font-bold text-stone-900 mt-1 leading-snug">
+                {item.itemNumber}. {item.title}
               </h3>
             </div>
 
             <button
               id="close-modal-btn"
               onClick={onClose}
-              className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition shrink-0 cursor-pointer"
+              className="p-2 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition shrink-0 cursor-pointer"
               aria-label="Tutup pemutar"
             >
               <X className="w-5 h-5" />
@@ -451,7 +455,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({
         )}
 
         {/* Pemutar Video & Fitur Landscape / Resume */}
-        <div className="py-3 space-y-3">
+        <div className="pt-3.5 space-y-3">
           {/* Wadah Video Responsif dengan Kontrol Layar Penuh & Rotasi Landscape */}
           <div
             ref={videoWrapperRef}
@@ -460,7 +464,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({
                 ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-90 w-[100vh] h-[100vw] max-w-none max-h-none z-[9999] rounded-none shadow-2xl flex items-center justify-center'
                 : isNativeFullscreen
                 ? 'w-full h-full'
-                : 'relative w-full rounded-xl aspect-video shadow-xs'
+                : 'relative w-full rounded-xl aspect-video'
             }`}
           >
             <div id={containerId.current} className="w-full h-full" />
@@ -490,13 +494,13 @@ export const ItemModal: React.FC<ItemModalProps> = ({
 
             {/* Badge Notifikasi Resume Playback Halus */}
             {resumedAtTime !== null && resumedAtTime > 0 && !isFauxLandscape && (
-              <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-xs text-white text-[11px] font-medium px-2.5 py-1 rounded-lg border border-white/20 shadow-md animate-fade-in">
+              <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 bg-stone-900/85 backdrop-blur-xs text-white text-[11px] font-medium px-2.5 py-1 rounded-lg border border-white/20 shadow-md">
                 <Clock className="w-3 h-3 text-teal-400" />
-                <span>Melanjutkan dari {formatTime(resumedAtTime)}</span>
+                <span className="font-mono tabular-nums">Melanjutkan dari {formatTime(resumedAtTime)}</span>
                 <button
                   type="button"
                   onClick={handleRestartFromBeginning}
-                  className="ml-1 text-slate-300 hover:text-white underline inline-flex items-center gap-0.5 cursor-pointer"
+                  className="ml-1 text-stone-300 hover:text-white underline inline-flex items-center gap-0.5 cursor-pointer"
                   title="Ulangi dari menit awal"
                 >
                   <RotateCcw className="w-2.5 h-2.5" />
@@ -509,7 +513,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({
           {/* Baris Ringkas: Tautan Langsung ke YouTube + Tombol Salin */}
           {!isFauxLandscape && (
             <>
-              <div className="p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
+              <div className="p-2.5 bg-[#F8F7F4] rounded-xl border border-stone-200 flex items-center justify-between gap-2 text-xs">
                 <a
                   href={item.youtubeUrl}
                   target="_blank"
@@ -519,23 +523,23 @@ export const ItemModal: React.FC<ItemModalProps> = ({
                   title="Buka langsung di tab YouTube"
                 >
                   <span className="truncate">{item.youtubeUrl}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-teal-500 group-hover:text-teal-800 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-teal-600 group-hover:text-teal-900 shrink-0" />
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="shrink-0 text-slate-600 hover:text-slate-900 flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 bg-white border border-slate-200 rounded-lg transition cursor-pointer hover:bg-slate-100 active:scale-95 shadow-2xs"
+                  className="shrink-0 text-stone-700 hover:text-stone-900 flex items-center gap-1 text-xs font-semibold px-3 py-1 bg-white border border-stone-200 rounded-lg transition cursor-pointer hover:bg-stone-100 active:scale-95"
                   title="Salin Tautan"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-semibold">Tersalin</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="text-emerald-700">Tersalin</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-slate-500" />
+                      <Copy className="w-3.5 h-3.5 text-stone-500" />
                       <span>Salin</span>
                     </>
                   )}
@@ -548,20 +552,19 @@ export const ItemModal: React.FC<ItemModalProps> = ({
                   href={item.readingMaterialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="w-full py-2.5 px-3 rounded-xl bg-amber-50/80 border border-amber-200 hover:bg-amber-100 text-amber-900 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <FileText className="w-4 h-4 text-amber-700 shrink-0" />
                   <span className="truncate">Bahan Bacaan: {item.readingMaterialTitle || 'Dokumen PDF'}</span>
-                  <ArrowUpRight className="w-3 h-3 text-amber-700 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                 </a>
               )}
 
               {/* Blok Aksi Terintegrasi (Progres Waktu & Tombol Selesai Menjadi Satu) */}
-              <div className="relative rounded-xl overflow-hidden shadow-2xs border border-slate-200/80">
-                {/* Latar Belakang Bilah Progres untuk Status Belum Memenuhi Syarat */}
+              <div className="relative rounded-xl overflow-hidden border border-stone-200/90">
                 {!isCompleted && !isEligible && !isFacilitator && (
                   <div
-                    className="absolute inset-y-0 left-0 bg-teal-100/60 transition-all duration-300 pointer-events-none"
+                    className="absolute inset-y-0 left-0 bg-teal-100/70 transition-all duration-300 pointer-events-none"
                     style={{ width: `${pct}%` }}
                   />
                 )}
@@ -571,12 +574,12 @@ export const ItemModal: React.FC<ItemModalProps> = ({
                   id="modal-toggle-complete-btn"
                   disabled={!isEligible && !isCompleted && !isFacilitator}
                   onClick={handleManualToggle}
-                  className={`relative z-10 w-full py-3 px-4 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98 ${
+                  className={`relative z-10 w-full py-3 px-4 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98 ${
                     isCompleted
-                      ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                      ? 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                       : isEligible || isFacilitator
-                      ? 'bg-teal-600 text-white hover:bg-teal-700'
-                      : 'bg-transparent text-slate-600 cursor-not-allowed'
+                      ? 'bg-teal-700 text-white hover:bg-teal-800'
+                      : 'bg-transparent text-stone-600 cursor-not-allowed'
                   }`}
                 >
                   {isCompleted ? (
@@ -592,13 +595,13 @@ export const ItemModal: React.FC<ItemModalProps> = ({
                   ) : isEligible ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-white" />
-                      <span>Tandai Selesai & Buka Video Berikutnya</span>
+                      <span>Tandai Selesai &amp; Buka Video Berikutnya</span>
                     </>
                   ) : (
                     <>
-                      <Clock className="w-4 h-4 text-slate-500" />
-                      <span>
-                        Tonton min. 90% (Sisa {formatTime(remainingSecs)} • {pct}%)
+                      <Clock className="w-4 h-4 text-stone-500" />
+                      <span className="font-mono tabular-nums">
+                        Tonton min. 90% (Sisa {formatTime(remainingSecs)} · {pct}%)
                       </span>
                     </>
                   )}

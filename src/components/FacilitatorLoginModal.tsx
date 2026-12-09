@@ -36,30 +36,31 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
   return (
     <div
       id="facilitator-login-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/75 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 overflow-hidden"
+        className="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-stone-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center">
+        <div className="flex items-start justify-between pb-3 border-b border-stone-100">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
               <KeyRound className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="font-display text-sm font-bold text-stone-900">
                 Akses Fasilitator
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-stone-500">
                 Verifikasi untuk membuka akses bebas video
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+            className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer"
+            aria-label="Tutup dialog"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,18 +68,18 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
 
         {isLoggedIn ? (
           <div className="py-4 space-y-3">
-            <div className="p-3 bg-teal-50 border border-teal-200 rounded-xl text-xs text-teal-800 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
+            <div className="p-3 bg-teal-50/80 border border-teal-200 rounded-xl text-xs text-teal-900 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-teal-700 shrink-0" />
               <span>
                 <strong>Mode Fasilitator Aktif:</strong> Seluruh video dapat diakses bebas tanpa batasan waktu tonton minimal 90%.
               </span>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-stone-100">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                className="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-lg cursor-pointer"
               >
                 Tutup
               </button>
@@ -88,7 +89,7 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
                   onLogout();
                   onClose();
                 }}
-                className="px-3.5 py-1.5 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-xs"
+                className="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg cursor-pointer"
               >
                 Keluar Mode Fasilitator
               </button>
@@ -99,7 +100,7 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
             <div>
               <label
                 htmlFor="facilitator-password"
-                className="block text-xs font-bold text-slate-700 mb-1"
+                className="block text-xs font-semibold text-stone-700 mb-1.5"
               >
                 Masukkan Kata Sandi:
               </label>
@@ -110,10 +111,10 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Kata sandi fasilitator"
-                  className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500 font-mono"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600 font-mono"
                   autoFocus
                 />
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
               </div>
               {errorMsg && (
                 <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1">
@@ -123,17 +124,17 @@ export const FacilitatorLoginModal: React.FC<FacilitatorLoginModalProps> = ({
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg"
+                className="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-lg cursor-pointer"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-lg shadow-xs transition"
+                className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition cursor-pointer"
               >
                 Masuk
               </button>
