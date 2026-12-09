@@ -5,6 +5,7 @@ const WATCH_TIME_PREFIX = 'literasi_numerasi_watch_seconds_';
 const PLAYHEAD_PREFIX = 'literasi_numerasi_playhead_seconds_';
 const YT_OPEN_TIMESTAMP_PREFIX = 'literasi_numerasi_yt_open_';
 const FACILITATOR_AUTH_KEY = 'literasi_numerasi_is_facilitator';
+const NPSN_AUTH_KEY = 'literasi_numerasi_npsn_verified';
 
 export function getTopicProgress(topicNumber: number): TopicProgress {
   const key = `${STORAGE_PREFIX}${topicNumber}`;
@@ -72,6 +73,19 @@ export function saveLastPlayheadSeconds(itemId: string, seconds: number): void {
 
 export function clearLastPlayheadSeconds(itemId: string): void {
   localStorage.removeItem(`${PLAYHEAD_PREFIX}${itemId}`);
+}
+
+// Cek apakah NPSN sekolah sudah terverifikasi di perangkat ini
+export function getNpsnAuthStatus(): boolean {
+  return localStorage.getItem(NPSN_AUTH_KEY) === 'true';
+}
+
+export function setNpsnAuthStatus(verified: boolean): void {
+  if (verified) {
+    localStorage.setItem(NPSN_AUTH_KEY, 'true');
+  } else {
+    localStorage.removeItem(NPSN_AUTH_KEY);
+  }
 }
 
 // Cek apakah mode fasilitator aktif

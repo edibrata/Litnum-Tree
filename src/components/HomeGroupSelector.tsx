@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageCircle, ArrowRight, BookOpen, Calculator, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Calculator, CheckCircle2 } from 'lucide-react';
 import { Topic } from '../types.ts';
 import { FACILITATOR_INFO, CURRICULUM_TOPICS, MIND_MAP_GENERAL_STAGES } from '../data/curriculumData.ts';
 import { getTopicProgress } from '../utils/progressStorage.ts';
@@ -35,12 +35,12 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
       <div
         key={topic.id}
         id={`group-card-${topic.number}`}
-        className="relative pl-6 sm:pl-7 group"
+        className="relative pl-5 sm:pl-6 group"
       >
-        {/* Simpul Cabang Pohon (Horizontal stem + Node Circle) */}
+        {/* Simpul Cabang Pohon */}
         <span
           aria-hidden="true"
-          className={`absolute left-0 top-7 w-6 sm:w-7 h-px transition-colors ${
+          className={`absolute left-0 top-6 w-5 sm:w-6 h-px transition-colors ${
             isFinished
               ? 'bg-emerald-500'
               : isLiterasi
@@ -50,7 +50,7 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
         />
         <span
           aria-hidden="true"
-          className={`absolute -left-[5px] top-[23px] w-2.5 h-2.5 rounded-full border-2 bg-[#F8F7F4] transition-transform duration-200 group-hover:scale-125 ${
+          className={`absolute -left-[5px] top-[19px] w-2.5 h-2.5 rounded-full border-2 bg-[#F8F7F4] transition-transform duration-200 group-hover:scale-125 ${
             isFinished
               ? 'border-emerald-600 bg-emerald-600'
               : completedCount > 0
@@ -63,9 +63,9 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
           }`}
         />
 
-        {/* Kartu Materi Cabang (1-level elevation, clean hairline border, zero pill clutter) */}
+        {/* Kartu Materi Cabang Compact & Rapi untuk Mobile, Tablet, dan Laptop */}
         <article
-          className={`rounded-2xl bg-white border p-5 transition-all duration-200 hover:shadow-sm ${
+          className={`rounded-2xl bg-white border p-4 sm:p-5 transition-all duration-200 hover:shadow-sm ${
             isFinished
               ? 'border-emerald-300/90'
               : isLiterasi
@@ -73,14 +73,10 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
               : 'border-stone-200/90 hover:border-teal-500'
           }`}
         >
-          {/* Baris Metadata Polos (Zero-Pill Discipline) */}
-          <div className="flex items-center justify-between gap-3 text-xs mb-2">
-            <div className="flex items-center gap-2 text-stone-500 font-medium flex-wrap">
-              <span
-                className={`font-bold ${
-                  isLiterasi ? 'text-blue-700' : 'text-teal-700'
-                }`}
-              >
+          {/* Metadata Polos */}
+          <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs mb-1.5">
+            <div className="flex items-center gap-1.5 text-stone-500 font-medium flex-wrap">
+              <span className={`font-bold ${isLiterasi ? 'text-blue-700' : 'text-teal-700'}`}>
                 Kelompok {topic.number}
               </span>
               <span aria-hidden="true">·</span>
@@ -90,26 +86,26 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
             </div>
 
             {isFinished && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 shrink-0">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Tuntas</span>
               </span>
             )}
           </div>
 
-          <h3 className="font-display text-base sm:text-lg font-bold text-stone-900 leading-snug mb-2">
+          <h3 className="font-display text-sm sm:text-base font-bold text-stone-900 leading-snug mb-1.5">
             Topik {topic.number}: {topic.title}
           </h3>
 
-          <p className="text-sm text-stone-600 leading-relaxed line-clamp-2 mb-4">
+          <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed line-clamp-2 mb-3.5">
             {topic.focus}
           </p>
 
-          {/* Bar Progres & Tombol Buka Materi */}
-          <div className="pt-3.5 border-t border-stone-100 flex items-center justify-between gap-4">
+          {/* Bar Progres Compact & Tombol Aksi */}
+          <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
             <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="text-stone-500 font-medium">Progres Kelompok</span>
+              <div className="flex items-center justify-between text-[11px] mb-1">
+                <span className="text-stone-500 font-medium">Progres</span>
                 <span className="font-mono tabular-nums font-semibold text-stone-800">
                   {completedCount}/{topic.itemCount} ({pct}%)
                 </span>
@@ -132,7 +128,7 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
               type="button"
               id={`btn-open-group-${topic.number}`}
               onClick={() => onSelectTopic(topic)}
-              className={`min-h-[40px] px-4 py-2 rounded-xl font-semibold text-xs inline-flex items-center gap-1.5 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 active:scale-98 ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-xl font-semibold text-xs inline-flex items-center gap-1.5 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 active:scale-98 ${
                 isLiterasi
                   ? 'bg-blue-700 hover:bg-blue-800'
                   : 'bg-teal-700 hover:bg-teal-800'
@@ -148,23 +144,23 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-      {/* Hero Editorial Workshop & Ringkasan Progres */}
-      <section className="max-w-3xl mx-auto text-center space-y-4">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8 space-y-8 sm:space-y-10">
+      {/* Hero Compact & Rapi */}
+      <section className="max-w-3xl mx-auto text-center space-y-2.5 sm:space-y-3">
         <p className="text-xs sm:text-sm font-medium text-stone-500 tracking-wide">
-          Direktori Pendalaman Kelompok · 6 Topik · {totalItems} Video Kurikulum
+          Direktori Pendalaman Kelompok · 6 Topik · {totalItems} Video
         </p>
 
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-stone-900 tracking-tight leading-[1.12] text-balance">
+        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight leading-[1.15] text-balance">
           Pohon Konsep Literasi dan Numerasi
         </h1>
 
-        <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
           Pilih cabang kelompok Anda untuk mempelajari video secara berurutan, mengunduh bahan bacaan, dan menyusun pemetaan konsep di kertas plano.
         </p>
 
-        {/* Baris Fasilitator & Kontak Polos (Tanpa Pill Berlebihan) */}
-        <div className="flex items-center justify-center gap-x-3 gap-y-2 text-xs sm:text-sm text-stone-600 flex-wrap pt-1">
+        {/* Baris Fasilitator & Nomor Langsung Terhubung ke WhatsApp */}
+        <div className="flex items-center justify-center gap-x-2.5 gap-y-1.5 text-xs text-stone-600 flex-wrap pt-0.5">
           <span>
             Fasilitator:{' '}
             <button
@@ -185,35 +181,29 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
           <span aria-hidden="true" className="text-stone-300">·</span>
 
           <a
-            href={`tel:${FACILITATOR_INFO.phone}`}
-            className="inline-flex items-center gap-1.5 font-mono tabular-nums text-stone-700 hover:text-teal-700 transition-colors"
-          >
-            <Phone className="w-3.5 h-3.5 text-stone-400" />
-            <span>{FACILITATOR_INFO.phone}</span>
-          </a>
-
-          <span aria-hidden="true" className="text-stone-300">·</span>
-
-          <a
             href={FACILITATOR_INFO.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 hover:underline underline-offset-4 transition-colors cursor-pointer"
+            id="home-whatsapp-contact-link"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/90 font-mono tabular-nums font-semibold text-emerald-800 hover:text-emerald-900 transition-colors cursor-pointer whitespace-nowrap"
+            title="Chat langsung via WhatsApp"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span>Konsultasi WhatsApp</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5 shrink-0 text-emerald-600" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.663-2.06-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            <span>{FACILITATOR_INFO.phone}</span>
           </a>
         </div>
 
-        {/* Strip Progres Keseluruhan Pelatihan (6 Topik) */}
-        <div className="max-w-md mx-auto pt-3">
-          <div className="flex items-center justify-between text-xs text-stone-600 mb-1.5">
+        {/* Strip Progres Keseluruhan Compact */}
+        <div className="max-w-sm sm:max-w-md mx-auto pt-2">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-stone-600 mb-1">
             <span className="font-medium">Total Progres Seluruh Topik</span>
             <span className="font-mono tabular-nums font-semibold text-stone-900">
               {totalCompleted}/{totalItems} Video ({overallPercent}%)
             </span>
           </div>
-          <div className="h-2 w-full bg-stone-200/80 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-stone-200/80 rounded-full overflow-hidden">
             <div
               className="h-full bg-stone-900 rounded-full transition-all duration-500"
               style={{ width: `${overallPercent}%` }}
@@ -222,91 +212,75 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
         </div>
       </section>
 
-      {/* Pohon Pengetahuan Interaktif (Akar -> 2 Cabang Utama -> 6 Ranting Topik) */}
+      {/* Pohon Pengetahuan Interaktif (Responsif Mobile 1 Kolom, Tablet & Laptop 2 Kolom) */}
       <section aria-label="Peta Cabang Materi Literasi dan Numerasi" className="relative">
-        {/* Simpul Akar Tengah (Tampil sebagai penghubung cabang di Desktop) */}
-        <div className="hidden lg:flex flex-col items-center mb-2">
-          <div className="px-5 py-2.5 rounded-xl bg-stone-900 text-white font-display font-bold text-sm shadow-xs">
+        {/* Simpul Akar Tengah & Garis Percabangan SVG (Tampil di Tablet & Laptop) */}
+        <div className="hidden md:flex flex-col items-center mb-1.5">
+          <div className="px-4 py-2 rounded-xl bg-stone-900 text-white font-display font-bold text-xs lg:text-sm shadow-xs">
             Akar Konsep: Literasi &amp; Numerasi
           </div>
-          {/* Garis Percabangan SVG Organik dari Akar ke Cabang Kiri (Literasi) & Kanan (Numerasi) */}
           <svg
-            viewBox="0 0 800 56"
-            className="w-full max-w-4xl h-14 overflow-visible"
+            viewBox="0 0 800 44"
+            className="w-full max-w-3xl lg:max-w-4xl h-11 overflow-visible"
             aria-hidden="true"
           >
-            {/* Batang utama turun dari akar */}
-            <path d="M400 0 L400 18" stroke="#D6D3D1" strokeWidth="2" fill="none" />
-            {/* Cabang Kiri ke Literasi */}
-            <path
-              d="M400 18 C400 38, 195 18, 195 56"
-              stroke="#93C5FD"
-              strokeWidth="2.5"
-              fill="none"
-            />
-            {/* Cabang Kanan ke Numerasi */}
-            <path
-              d="M400 18 C400 38, 605 18, 605 56"
-              stroke="#5EEAD4"
-              strokeWidth="2.5"
-              fill="none"
-            />
-            <circle cx="400" cy="18" r="4" fill="#1C1917" />
+            <path d="M400 0 L400 14" stroke="#D6D3D1" strokeWidth="2" fill="none" />
+            <path d="M400 14 C400 32, 195 14, 195 44" stroke="#93C5FD" strokeWidth="2.5" fill="none" />
+            <path d="M400 14 C400 32, 605 14, 605 44" stroke="#5EEAD4" strokeWidth="2.5" fill="none" />
+            <circle cx="400" cy="14" r="3.5" fill="#1C1917" />
           </svg>
         </div>
 
         {/* Dua Kolom Cabang Utama */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-6 lg:gap-10 items-start">
           {/* CABANG 1: JALUR LITERASI */}
-          <div id="jalur-literasi" className="scroll-mt-20 space-y-5">
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-stone-200">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
-                  <BookOpen className="w-5 h-5" />
+          <div id="jalur-literasi" className="scroll-mt-16 space-y-4">
+            <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-stone-200">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+                  <BookOpen className="w-4 h-4" />
                 </div>
-                <div>
-                  <h2 className="font-display text-xl font-bold text-stone-900">
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg lg:text-xl font-bold text-stone-900 leading-tight">
                     Cabang Literasi
                   </h2>
-                  <p className="text-xs text-stone-500">
-                    Kelompok 1–3 · Fondasi Teks, Membaca, &amp; Asesmen
+                  <p className="text-[11px] sm:text-xs text-stone-500 truncate">
+                    Kelompok 1–3 · Fondasi Teks &amp; Membaca
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-mono tabular-nums text-blue-700 font-semibold">
+              <span className="text-xs font-mono tabular-nums text-blue-700 font-semibold whitespace-nowrap shrink-0">
                 3 Topik
               </span>
             </div>
 
-            {/* Batang Vertikal Cabang Literasi */}
-            <div className="relative ml-2.5 border-l-2 border-blue-200 space-y-5 py-1">
+            <div className="relative ml-2 border-l-2 border-blue-200 space-y-4 py-0.5">
               {literasiTopics.map(renderBranchCard)}
             </div>
           </div>
 
           {/* CABANG 2: JALUR NUMERASI */}
-          <div id="jalur-numerasi" className="scroll-mt-20 space-y-5">
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-stone-200">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
-                  <Calculator className="w-5 h-5" />
+          <div id="jalur-numerasi" className="scroll-mt-16 space-y-4">
+            <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-stone-200">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0">
+                  <Calculator className="w-4 h-4" />
                 </div>
-                <div>
-                  <h2 className="font-display text-xl font-bold text-stone-900">
+                <div className="min-w-0">
+                  <h2 className="font-display text-lg lg:text-xl font-bold text-stone-900 leading-tight">
                     Cabang Numerasi
                   </h2>
-                  <p className="text-xs text-stone-500">
-                    Kelompok 4–6 · Konsep Matematika, Konteks, &amp; Praktik
+                  <p className="text-[11px] sm:text-xs text-stone-500 truncate">
+                    Kelompok 4–6 · Konsep &amp; Konteks Matematika
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-mono tabular-nums text-teal-700 font-semibold">
+              <span className="text-xs font-mono tabular-nums text-teal-700 font-semibold whitespace-nowrap shrink-0">
                 3 Topik
               </span>
             </div>
 
-            {/* Batang Vertikal Cabang Numerasi */}
-            <div className="relative ml-2.5 border-l-2 border-teal-200 space-y-5 py-1">
+            <div className="relative ml-2 border-l-2 border-teal-200 space-y-4 py-0.5">
               {numerasiTopics.map(renderBranchCard)}
             </div>
           </div>
@@ -316,14 +290,14 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
       {/* Seksi Alur Kerja Kelompok: 6 Tahapan Penyusunan Mind Map Plano */}
       <section
         id="tahap-mind-map"
-        className="scroll-mt-20 pt-8 border-t border-stone-200/90 space-y-6"
+        className="scroll-mt-16 pt-6 border-t border-stone-200/90 space-y-4"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
           <div>
-            <p className="text-xs font-semibold text-teal-700 mb-1">
+            <p className="text-xs font-semibold text-teal-700">
               Alur Kerja Pendalaman Kelompok
             </p>
-            <h2 className="font-display text-2xl font-bold text-stone-900">
+            <h2 className="font-display text-xl sm:text-2xl font-bold text-stone-900">
               Enam Langkah Menyusun Mind Map Plano
             </h2>
           </div>
@@ -332,11 +306,11 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {MIND_MAP_GENERAL_STAGES.map((stage) => (
             <div
               key={stage.step}
-              className="rounded-xl bg-white border border-stone-200/90 p-4 space-y-1.5"
+              className="rounded-xl bg-white border border-stone-200/90 p-3.5 sm:p-4 space-y-1"
             >
               <div className="flex items-baseline gap-2">
                 <span className="font-mono tabular-nums text-xs font-semibold text-teal-700">

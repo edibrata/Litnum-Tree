@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ShieldCheck, ArrowLeft, RotateCcw, Check, TreeDeciduous } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, RotateCcw, Check, TreeDeciduous, UserCheck } from 'lucide-react';
 import { CURRICULUM_TOPICS } from './data/curriculumData.ts';
 import { Topic, VideoItem, TopicProgress } from './types.ts';
 import { HomeGroupSelector } from './components/HomeGroupSelector.tsx';
 import { TopicDetailView } from './components/TopicDetailView.tsx';
 import { ItemModal } from './components/ItemModal.tsx';
 import { FacilitatorLoginModal } from './components/FacilitatorLoginModal.tsx';
+import DeveloperProfileModal from './components/DeveloperProfileModal.tsx';
+import { NpsnAccessGate } from './components/NpsnAccessGate.tsx';
 import {
   getTopicProgress,
   saveTopicProgress,
@@ -13,6 +15,8 @@ import {
   logYouTubeOpened,
   getFacilitatorAuthStatus,
   setFacilitatorAuthStatus,
+  getNpsnAuthStatus,
+  setNpsnAuthStatus,
 } from './utils/progressStorage.ts';
 
 export default function App() {
@@ -25,9 +29,11 @@ export default function App() {
   });
   const [activeModalItem, setActiveModalItem] = useState<VideoItem | null>(null);
 
-  // Status Fasilitator
+  // Status Verifikasi NPSN, Fasilitator & Profil Pengembang
+  const [isNpsnVerified, setIsNpsnVerified] = useState<boolean>(() => getNpsnAuthStatus());
   const [isFacilitator, setIsFacilitator] = useState<boolean>(() => getFacilitatorAuthStatus());
   const [showFacilitatorModal, setShowFacilitatorModal] = useState<boolean>(false);
+  const [isDevProfileOpen, setIsDevProfileOpen] = useState<boolean>(false);
 
   // State Feedback Reset di Header
   const [resetFeedback, setResetFeedback] = useState(false);
@@ -128,6 +134,11 @@ export default function App() {
     setTimeout(() => setResetFeedback(false), 1800);
   };
 
+  const handleNpsnVerified = () => {
+    setIsNpsnVerified(true);
+    setNpsnAuthStatus(true);
+  };
+
   const handleFacilitatorLoginSuccess = () => {
     setIsFacilitator(true);
     setFacilitatorAuthStatus(true);
@@ -138,10 +149,19 @@ export default function App() {
     setFacilitatorAuthStatus(false);
   };
 
+  if (!isNpsnVerified && !isFacilitator) {
+    return (
+      <NpsnAccessGate
+        onNpsnVerified={handleNpsnVerified}
+        onFacilitatorVerified={handleFacilitatorLoginSuccess}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-workshop-grid text-stone-900 flex flex-col font-sans antialiased">
-      {/* Top Bar: 3 Zona Bersih & Satu Baris */}
-      <header className="sticky top-0 z-30 bg-[#F8F7F4]/95 backdrop-blur-sm border-b border-stone-200/90 px-4 sm:px-6 lg:px-8 py-3">
+      {/* Top Bar: 3 Zona Bersih & Compact */}
+      <header className="sticky top-0 z-30 bg-[#F8F7F4]/95 backdrop-blur-sm border-b border-stone-200/90 px-4 sm:px-6 lg:px-8 py-2.5">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 sm:gap-8">
           {/* Zona 1: Brand Wordmark Satu Baris */}
           <button
@@ -224,7 +244,7 @@ export default function App() {
                     type="button"
                     id="facilitator-status-badge-btn"
                     onClick={() => setShowFacilitatorModal(true)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300/80 inline-flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap shrink-0"
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300/80 inline-flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap shrink-0"
                     title="Kelola Mode Fasilitator"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
@@ -232,32 +252,30 @@ export default function App() {
                   </button>
                 )}
 
-                <div className="relative group">
-                  <button
-                    type="button"
-                    id="header-btn-reset"
-                    onClick={handleResetProgress}
-                    className={`min-h-[38px] min-w-[38px] p-2 rounded-lg border transition cursor-pointer flex items-center justify-center ${
-                      resetFeedback
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                        : 'bg-white border-stone-200 text-stone-600 hover:text-red-700 hover:border-red-200 hover:bg-red-50'
-                    }`}
-                    aria-label="Reset progres kelompok ini"
-                    title={resetFeedback ? 'Progres direset!' : 'Reset progres kelompok ini'}
-                  >
-                    {resetFeedback ? (
-                      <Check className="w-4 h-4 text-emerald-700" />
-                    ) : (
-                      <RotateCcw className="w-4 h-4 transition-transform active:-rotate-90" />
-                    )}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  id="header-btn-reset"
+                  onClick={handleResetProgress}
+                  className={`min-h-[36px] min-w-[36px] p-1.5 rounded-lg border transition cursor-pointer flex items-center justify-center ${
+                    resetFeedback
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                      : 'bg-white border-stone-200 text-stone-600 hover:text-red-700 hover:border-red-200 hover:bg-red-50'
+                  }`}
+                  aria-label="Reset progres kelompok ini"
+                  title={resetFeedback ? 'Progres direset!' : 'Reset progres kelompok ini'}
+                >
+                  {resetFeedback ? (
+                    <Check className="w-4 h-4 text-emerald-700" />
+                  ) : (
+                    <RotateCcw className="w-4 h-4 transition-transform active:-rotate-90" />
+                  )}
+                </button>
 
                 <button
                   type="button"
                   id="header-back-to-home-btn"
                   onClick={handleBackToHome}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                  className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-stone-900 hover:bg-stone-800 transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
                   aria-label="Kembali ke Peta Topik"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -273,7 +291,7 @@ export default function App() {
                   e.stopPropagation();
                   setShowFacilitatorModal(true);
                 }}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   isFacilitator
                     ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
                     : 'bg-white text-stone-800 border border-stone-300 hover:border-stone-400 hover:bg-stone-100'
@@ -289,7 +307,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pb-16">
+      <main className="flex-1 pb-6 sm:pb-8">
         {selectedTopic ? (
           <TopicDetailView
             topic={selectedTopic}
@@ -307,11 +325,25 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer Ringkas */}
-      <footer className="border-t border-stone-200/80 bg-[#F8F7F4] py-6 px-4 sm:px-6 lg:px-8 print:hidden">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-          <span>Bahan Pendalaman Kelompok &amp; Penyusunan Mind Map Kertas Plano</span>
-          <span className="font-mono tabular-nums">Fasilitator: Edi Brata · 087773949015</span>
+      {/* Sticky Footer: Selalu Muncul, Mobile Trigger Di Atas & Mencolok Rata Tengah */}
+      <footer className="sticky bottom-0 z-20 border-t border-stone-200/90 bg-[#F8F7F4]/95 backdrop-blur-sm py-2 sm:py-2.5 px-4 sm:px-6 lg:px-8 print:hidden">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4 text-center sm:text-left">
+          {/* Trigger Profil Pengembang: Di atas & rata tengah pada HP, di kanan pada Tablet/Laptop */}
+          <button
+            type="button"
+            id="developer-profile-trigger-btn"
+            onClick={() => setIsDevProfileOpen(true)}
+            className="order-1 sm:order-2 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-700 via-teal-600 to-blue-700 hover:from-teal-800 hover:to-blue-800 text-white text-xs font-bold shadow-sm hover:shadow-md transition-all cursor-pointer whitespace-nowrap shrink-0 active:scale-95 ring-1 ring-white/30"
+            title="Lihat Profil Pengembang"
+          >
+            <UserCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Dikembangkan oleh Edi Brata</span>
+          </button>
+
+          {/* Teks Keterangan Program */}
+          <span className="order-2 sm:order-1 text-[11px] sm:text-xs font-medium text-stone-600 leading-tight">
+            Bahan Pendalaman Kelompok Literasi dan Numerasi
+          </span>
         </div>
       </footer>
 
@@ -335,6 +367,12 @@ export default function App() {
         onLoginSuccess={handleFacilitatorLoginSuccess}
         isLoggedIn={isFacilitator}
         onLogout={handleFacilitatorLogout}
+      />
+
+      {/* Modal Profil Pengembang */}
+      <DeveloperProfileModal
+        isOpen={isDevProfileOpen}
+        onClose={() => setIsDevProfileOpen(false)}
       />
     </div>
   );

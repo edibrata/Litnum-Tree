@@ -1,9 +1,23 @@
 import { Topic, MindMapStage } from '../types.ts';
 
+const WHATSAPP_PREFILL_MESSAGE = [
+  'Yth.',
+  'Pak Edi Brata,',
+  '',
+  'Saya:',
+  'Nama:',
+  'Satuan Pendidikan:',
+  'Kecamatan:',
+  'Kabupaten/Kota:',
+  'Provinsi:',
+  '',
+  'Izin berkomunikasi perihal ...',
+].join('\n');
+
 export const FACILITATOR_INFO = {
   name: 'Edi Brata',
   phone: '087773949015',
-  whatsappUrl: 'https://wa.me/6287773949015?text=Halo%20Pak%20Edi%20Brata%2C%20saya%20peserta%20pelatihan%20ingin%20berkonsultasi%20mengenai%20Materi%20dan%20Mind%20Map',
+  whatsappUrl: `https://wa.me/6287773949015?text=${encodeURIComponent(WHATSAPP_PREFILL_MESSAGE)}`,
   role: 'Fasilitator Pembelajaran Literasi & Numerasi',
   eventTitle: 'KONSEP LITERASI DAN NUMERASI',
   subTitle: 'Pusat Materi dan Pembagian 6 Kelompok Pelatihan (36 Peserta)',

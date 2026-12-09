@@ -29,10 +29,10 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
   const isLiterasi = topic.category === 'literasi';
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6 sm:space-y-7">
       {/* Header Topik Editorial (Zero-Pill, Hairline Border, Progres Jelas) */}
-      <section className="rounded-2xl bg-white border border-stone-200/90 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 mb-2">
+      <section className="rounded-2xl bg-white border border-stone-200/90 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 mb-1.5">
           <span
             className={`font-bold ${isLiterasi ? 'text-blue-700' : 'text-teal-700'}`}
           >
@@ -54,16 +54,16 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
           )}
         </div>
 
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug text-balance">
+        <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-stone-900 leading-snug text-balance">
           Topik {topic.number}: {topic.title}
         </h1>
-        <p className="text-sm text-stone-600 mt-2 leading-relaxed max-w-4xl">
+        <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed max-w-4xl">
           {topic.focus}
         </p>
 
         {/* Bar Progres Topik */}
-        <div className="mt-5 pt-4 border-t border-stone-100 flex items-center gap-4">
-          <div className="flex-1 h-2 bg-stone-100 rounded-full overflow-hidden">
+        <div className="mt-4 pt-3.5 border-t border-stone-100 flex items-center gap-4">
+          <div className="flex-1 h-1.5 sm:h-2 bg-stone-100 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 progressPercent >= 100
@@ -82,11 +82,11 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
       </section>
 
       {/* Split Workspace: Kiri Jalur Video Sekuensial + Kanan Panduan Mind Map Plano */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Jalur Video Sekuensial */}
-        <section id="daftar-materi-topik" className="lg:col-span-8 space-y-8 scroll-mt-20">
+        <section id="daftar-materi-topik" className="lg:col-span-8 space-y-6 sm:space-y-7 scroll-mt-16">
           {topic.sections.map((section) => (
-            <div key={section.id} className="space-y-4">
+            <div key={section.id} className="space-y-3.5">
               {/* Subjudul Bagian */}
               <div className="flex items-baseline gap-2.5 pb-2 border-b border-stone-200">
                 <span
@@ -133,7 +133,7 @@ export const TopicDetailView: React.FC<TopicDetailViewProps> = ({
         {/* Panel Kanan (Sticky di Desktop): Panduan Mind Map Kertas Plano */}
         <aside
           id="panduan-plano-topik"
-          className="lg:col-span-4 lg:sticky lg:top-20 scroll-mt-20 rounded-2xl border border-stone-200/90 bg-white p-5 space-y-4"
+          className="lg:col-span-4 lg:sticky lg:top-16 scroll-mt-16 rounded-2xl border border-stone-200/90 bg-white p-4 sm:p-5 space-y-3.5"
         >
           <div className="flex items-center gap-2.5 pb-3 border-b border-stone-100">
             <div
