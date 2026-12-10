@@ -187,7 +187,7 @@ export default function App() {
                   onClick={handleBackToHome}
                   className="hover:text-stone-900 hover:underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  Peta 6 Topik
+                  Peta 4 Kelompok
                 </button>
                 <button
                   type="button"

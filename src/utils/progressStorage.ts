@@ -1,6 +1,6 @@
 import { VideoItem, TopicProgress } from '../types.ts';
 
-const STORAGE_PREFIX = 'literasi_numerasi_progress_topic_';
+const STORAGE_PREFIX = 'literasi_numerasi_v4g_progress_topic_';
 const WATCH_TIME_PREFIX = 'literasi_numerasi_watch_seconds_';
 const PLAYHEAD_PREFIX = 'literasi_numerasi_playhead_seconds_';
 const YT_OPEN_TIMESTAMP_PREFIX = 'literasi_numerasi_yt_open_';

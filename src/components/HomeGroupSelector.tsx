@@ -148,7 +148,7 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
       {/* Hero Compact & Rapi */}
       <section className="max-w-3xl mx-auto text-center space-y-2.5 sm:space-y-3">
         <p className="text-xs sm:text-sm font-medium text-stone-500 tracking-wide">
-          Direktori Pendalaman Kelompok · 6 Topik · {totalItems} Video
+          Direktori Pendalaman Kelompok · 4 Kelompok · {totalItems} Video
         </p>
 
         <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight leading-[1.15] text-balance">
@@ -245,12 +245,12 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
                     Cabang Literasi
                   </h2>
                   <p className="text-[11px] sm:text-xs text-stone-500 truncate">
-                    Kelompok 1–3 · Fondasi Teks &amp; Membaca
+                    Kelompok 1–2 · Fondasi Teks, Dekoding &amp; Pemahaman
                   </p>
                 </div>
               </div>
               <span className="text-xs font-mono tabular-nums text-blue-700 font-semibold whitespace-nowrap shrink-0">
-                3 Topik
+                2 Kelompok
               </span>
             </div>
 
@@ -271,12 +271,12 @@ export const HomeGroupSelector: React.FC<HomeGroupSelectorProps> = ({
                     Cabang Numerasi
                   </h2>
                   <p className="text-[11px] sm:text-xs text-stone-500 truncate">
-                    Kelompok 4–6 · Konsep &amp; Konteks Matematika
+                    Kelompok 3–4 · Konsep, Konteks &amp; Alat Numerasi
                   </p>
                 </div>
               </div>
               <span className="text-xs font-mono tabular-nums text-teal-700 font-semibold whitespace-nowrap shrink-0">
-                3 Topik
+                2 Kelompok
               </span>
             </div>
 
